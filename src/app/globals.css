@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #000000;
+  color: #e2e8f0;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.4);
+  color: #ffffff;
+}
+
+.panel {
+  @apply rounded-xl border border-[#1E293B] bg-[#060911]/80 backdrop-blur;
+}
+
+.panel-elevated {
+  @apply rounded-xl border border-[#1E293B] bg-[#0B0F19]/90 backdrop-blur;
+}
+
+.chip {
+  @apply inline-flex cursor-pointer select-none items-center rounded-lg border border-[#1E293B] bg-[#0B0F19] px-3 py-1.5 text-sm text-[#CBD5E1] transition;
+}
+
+.chip:hover {
+  @apply border-[#2563EB]/60 text-white;
+}
+
+.chip-selected {
+  @apply border-[#2563EB] bg-[#2563EB]/15 text-white shadow-royal;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#3B82F6] focus:outline-none focus:ring-2 focus:ring-[#00F0FF] disabled:cursor-not-allowed disabled:opacity-50;
+  box-shadow: 0 0 24px rgba(37, 99, 235, 0.28);
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-lg border border-[#1E293B] bg-[#0B0F19] px-5 py-2.5 text-sm font-semibold text-[#CBD5E1] transition hover:border-[#2563EB]/60 hover:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/50;
+}
+
+.btn-danger {
+  @apply inline-flex items-center justify-center rounded-lg bg-[#FF2A55] px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-[#FF2A55]/60;
+}
+
+.badge-staging {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-[#00F0FF]/40 bg-[#00F0FF]/10 px-2.5 py-0.5 text-xs font-semibold text-[#00F0FF];
+}
+
+.badge-production {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-[#FF2A55]/50 bg-[#FF2A55]/10 px-2.5 py-0.5 text-xs font-semibold text-[#FF2A55];
+}
+
+.badge-silver {
+  @apply inline-flex items-center rounded-full border border-[#1E293B] bg-[#0B0F19] px-2.5 py-0.5 text-xs font-medium text-[#94A3B8];
+}
+
+.badge-cyan {
+  @apply inline-flex items-center rounded-full border border-[#00F0FF]/40 bg-[#00F0FF]/10 px-2.5 py-0.5 text-xs font-semibold text-[#00F0FF];
+}
+
+.hairline {
+  @apply border-t border-[#1E293B];
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.scanline {
+  background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.06), transparent);
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-glow {
+    animation: none;
+  }
+}
